@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>山田 太郎 / Taro Yamada</title>
+<meta name="claude:search" content="研究者の個人ホームページのテンプレート。日本語と英語の切り替え、自己紹介、プロジェクト一覧、業績リスト、経歴、連絡先リンクを備える。白と藍色の落ち着いた学術的なデザイン。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--ink:#1c2333;--sub:#5b6477;--line:#d9dde6;--accent:#2c4a8a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--surface:#1a202c;--ink:#e8ebf2;--sub:#9aa3b5;--line:#2e3748;--accent:#8fb0ff}}
+:root[data-theme="dark"]{--bg:#12161f;--surface:#1a202c;--ink:#e8ebf2;--sub:#9aa3b5;--line:#2e3748;--accent:#8fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.85}
+a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.bar{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.bar b{font-family:"Noto Serif JP",serif}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--accent)}
+.lang button{border:1px solid var(--line);background:none;color:var(--sub);padding:2px 10px;cursor:pointer;font:inherit;font-size:13px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.hero{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap;padding:52px 0 8px}
+.hero>div{flex:1 1 380px}
+.photo{width:180px;height:220px;background:var(--line);color:var(--sub);display:grid;place-items:center;font-size:13px;flex:none}
+h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,5vw,40px);margin:0;letter-spacing:.04em}
+.alt{color:var(--sub);margin:0 0 14px}
+.links{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+h2{font-family:"Noto Serif JP",serif;font-size:22px;margin:0 0 18px;padding-left:12px;border-left:4px solid var(--accent)}
+section{padding:44px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);display:block}
+.card .img{aspect-ratio:16/9;background:var(--line);display:grid;place-items:center;color:var(--sub);font-size:13px}
+.card div.t{padding:12px 14px}.card strong{display:block}.card span{color:var(--sub);font-size:14px;line-height:1.6;display:block;margin-top:4px}
+ul.pubs{list-style:none;margin:0;padding:0}ul.pubs li{padding:14px 0;border-bottom:1px solid var(--line)}
+.meta{color:var(--sub);font-size:14px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:0 6px;margin-right:6px;line-height:1.6}
+dl{display:grid;grid-template-columns:9em 1fr;gap:8px 16px;margin:0}dt{color:var(--sub)}dd{margin:0}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+[data-l]{display:none}html[lang=ja] [data-l=ja],html[lang=en] [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <b>Taro Yamada</b>
+  <nav>
+    <a href="#about"><span data-l="ja">About</span><span data-l="en">About</span></a>
+    <a href="#projects"><span data-l="ja">プロジェクト</span><span data-l="en">Projects</span></a>
+    <a href="#pubs"><span data-l="ja">業績</span><span data-l="en">Publications</span></a>
+    <a href="#cv">CV</a>
+    <span class="lang"><button id="bja" aria-pressed="true">JA</button><button id="ben" aria-pressed="false">EN</button></span>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <section id="about" style="padding-top:0">
+    <div class="hero">
+      <div class="photo" role="img" aria-label="Portrait placeholder">Photo</div>
+      <div>
+        <h1>山田 太郎</h1>
+        <p class="alt">Taro Yamada</p>
+        <p data-l="ja">○○大学大学院 △△研究科 博士課程 在籍(□□研究室)。◇◇大学を卒業後、○○大学大学院で修士(△△)を取得。専門は○○、△△、□□。博士論文では「(テーマ名)」を扱い、(手法)によって(目的)を目指している。受賞歴や所属ラボ、フェローシップなどもここに書く。</p>
+        <p data-l="en">Ph.D. student at the □□ Lab, Graduate School of △△, ○○ University. I received my B.Eng. from ◇◇ University and my master's degree from ○○ University. My research covers ○○, △△ and □□. My dissertation, “(Title),” aims to (goal) through (approach). Awards and affiliations go here.</p>
+        <ul class="links">
+          <li><a href="#">Email</a></li><li><a href="#">Google Scholar</a></li><li><a href="#">GitHub</a></li><li><a href="#">X</a></li><li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><span data-l="ja">プロジェクト</span><span data-l="en">Projects</span></h2>
+    <div class="grid">
+      <a class="card" href="#"><div class="img">Cover</div><div class="t"><strong>Project One</strong><span data-l="ja">プロジェクトの一行説明</span><span data-l="en">One-line description of the project</span></div></a>
+      <a class="card" href="#"><div class="img">Cover</div><div class="t"><strong>Project Two</strong><span data-l="ja">プロジェクトの一行説明</span><span data-l="en">One-line description of the project</span></div></a>
+      <a class="card" href="#"><div class="img">Cover</div><div class="t"><strong>Project Three</strong><span data-l="ja">プロジェクトの一行説明</span><span data-l="en">One-line description of the project</span></div></a>
+    </div>
+  </section>
+
+  <section id="pubs">
+    <h2><span data-l="ja">業績</span><span data-l="en">Publications</span></h2>
+    <ul class="pubs">
+      <li><span class="tag">Journal</span><strong>Paper title</strong><br><span class="meta">Taro Yamada, Coauthor A, Coauthor B. Venue, 2026. <a href="#">PDF</a> <a href="#">Code</a></span></li>
+      <li><span class="tag">Conference</span><strong>Paper title</strong><br><span class="meta">Taro Yamada. Venue, 2025.</span></li>
+    </ul>
+  </section>
+
+  <section id="cv">
+    <h2>CV</h2>
+    <dl>
+      <dt>2026–</dt><dd><span data-l="ja">○○大学大学院 △△研究科 博士課程</span><span data-l="en">Ph.D. program, ○○ University</span></dd>
+      <dt>2024</dt><dd><span data-l="ja">○○大学大学院 修士課程 修了</span><span data-l="en">M.S., ○○ University</span></dd>
+      <dt>2022</dt><dd><span data-l="ja">◇◇大学 学部 卒業</span><span data-l="en">B.Eng., ◇◇ University</span></dd>
+      <dt><span data-l="ja">受賞</span><span data-l="en">Awards</span></dt><dd><span data-l="ja">受賞名(年)</span><span data-l="en">Award name (year)</span></dd>
+    </dl>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Taro Yamada</div></footer>
+
+<script>
+(function(){
+  var h=document.documentElement,ja=document.getElementById('bja'),en=document.getElementById('ben');
+  function set(l){h.lang=l;ja.setAttribute('aria-pressed',l==='ja');en.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('lang',l)}catch(e){}}
+  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+  set(s||'ja');
+  ja.onclick=function(){set('ja')};en.onclick=function(){set('en')};
+})();
+</script>
+</body>
+</html>
